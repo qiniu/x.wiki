@@ -32,3 +32,25 @@ func TestXXX(test *testing.T) {
     t.Call(foo, arg1, arg2, ..., argN).Equal(expect1).Next().Equal(expect2)...Next().Equal(expectM)
 }
 ```
+
+Sometimes we check properties of output parameters. For example:
+
+```go
+func TestXXX(t *testing.T) {
+    ret1, ret2, ..., retM := foo(arg1, arg2, ..., argN)
+    ...
+    if retI.prop != propExpect {
+        t.Fatal("TestXXX failed: retI.prop != propExpect -", retI.prop, propExpect)
+    }
+    ...
+}
+```
+
+By using `github.com/qiniu/x/ts`, we check properties like this:
+
+```go
+func TestXXX(test *testing.T) {
+    t := ts.New(test)
+    t.Call(foo, arg1, arg2, ..., argN)...Next().PropEqual("prop", propExpect)...
+}
+```
