@@ -63,7 +63,7 @@ func TestXXX(test *testing.T) {
 
 ```go
 func TestXXX(t *testing.T) {
-    e := ts.StartExpecting(t, ts.CapStdout)
+    e := ts.StartExpecting(t, ts.CapStdout|ts.CapStderr)
     defer e.Close()
 
     fmt.Println("Hello")
@@ -77,7 +77,7 @@ or:
 
 ```go
 func TestXXX(t *testing.T) {
-    e := ts.StartExpecting(t, ts.CapStdout)
+    e := ts.StartExpecting(t, ts.CapStdout|ts.CapStderr)
     defer e.Close()
 
     e.Call(func() {
@@ -95,7 +95,7 @@ What is the difference between them? If the code to be tested doesn't panic, the
 
 ```go
 func TestXXX(t *testing.T) {
-    e := ts.StartExpecting(t, ts.CapStdout)
+    e := ts.StartExpecting(t, ts.CapStdout|ts.CapStderr)
     defer e.Close()
 
     e.Call(func() {
