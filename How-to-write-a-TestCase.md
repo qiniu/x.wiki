@@ -67,8 +67,9 @@ func TestXXX(t *testing.T) {
     defer e.Close()
 
     fmt.Println("Hello")
+    fmt.Fprintln(os.Stderr, "world")
 
-    e.Expect("Hello")
+    e.Expect("Hello").ExpectErr("world")
 }
 ```
 
@@ -81,8 +82,11 @@ func TestXXX(t *testing.T) {
 
     e.Call(func() {
         fmt.Println("Hello")
+        fmt.Fprintln(os.Stderr, "world")
     }).Expect(
         "Hello",
+    ).ExpectErr(
+        "world",
     )
 }
 ```
