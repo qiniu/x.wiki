@@ -1,3 +1,7 @@
+There are two ways to test a package in `github.com/qiniu/x/ts`.
+
+## Check output parameters
+
 Suppose we have a function named `foo` to test:
 
 ```go
@@ -52,5 +56,49 @@ By using `github.com/qiniu/x/ts`, we check properties like this:
 func TestXXX(test *testing.T) {
     t := ts.New(test)
     t.Call(foo, arg1, arg2, ..., argN)...Next().PropEqual("prop", propExpect)...
+}
+```
+
+## Check stdout/stderr
+
+```go
+func TestXXX(t *testing.T) {
+    e := ts.StartExpecting(t, ts.CapStdout)
+    defer e.Close()
+
+    fmt.Println("Hello")
+
+    e.Expect("Hello")
+}
+```
+
+or:
+
+```go
+func TestXXX(t *testing.T) {
+    e := ts.StartExpecting(t, ts.CapStdout)
+    defer e.Close()
+
+    e.Call(func() {
+        fmt.Println("Hello")
+    }).Expect(
+        "Hello",
+    )
+}
+```
+
+What is the difference between them? If the code to be tested doesn't panic, they are equivalent. But if it may panic, we suggest you use the second way. For example:
+
+```go
+func TestXXX(t *testing.T) {
+    e := ts.StartExpecting(t, ts.CapStdout)
+    defer e.Close()
+
+    e.Call(func() {
+        panic("an error message")
+    }).Expect(
+        "",
+        "an error message",
+    )
 }
 ```
