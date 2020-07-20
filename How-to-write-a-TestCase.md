@@ -69,7 +69,7 @@ func TestXXX(t *testing.T) {
     fmt.Println("Hello")
     fmt.Fprintln(os.Stderr, "world")
 
-    e.Expect("Hello\n").ExpectErr("world\n")
+    e.Expect("Hello\n").ExpectErr("world\n").NoPanic()
 }
 ```
 
@@ -87,7 +87,7 @@ func TestXXX(t *testing.T) {
         "Hello\n",
     ).ExpectErr(
         "world\n",
-    )
+    ).NoPanic()
 }
 ```
 
