@@ -102,6 +102,7 @@ func TestXXX(t *testing.T) {
         panic("an error message")
     }).Expect(
         "",
+    ).Panic(
         "an error message",
     )
 }
